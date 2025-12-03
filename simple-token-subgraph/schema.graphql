@@ -1,0 +1,24 @@
+type Transfer @entity {
+  id: ID!
+  from: Bytes!
+  to: Bytes!
+  value: BigInt!
+  timestamp: BigInt!
+  blockNumber: BigInt!
+  transactionHash: Bytes!
+}
+
+type TokenHolder @entity {
+  id: ID!
+  balance: BigInt!
+  transferCount: BigInt!
+  firstTransferTimestamp: BigInt!
+  lastTransferTimestamp: BigInt!
+}
+
+type TransferStats @entity {
+  id: ID!
+  totalTransfers: BigInt!
+  totalVolume: BigInt!
+  uniqueHolders: BigInt!
+}

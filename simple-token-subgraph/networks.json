@@ -1,0 +1,10 @@
+{
+  "wanchain-testnet": {
+    "host": "https://gwan-ssl.wandevs.org:46891",
+    "chainId": 999
+  },
+  "wanchain": {
+    "host": "https://gwan-ssl.wandevs.org",
+    "chainId": 888
+  }
+}

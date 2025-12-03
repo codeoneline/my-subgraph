@@ -1,0 +1,51 @@
+总结对比表
+对比项本地部署Subgraph Studio成本服务器费用测试免费,生产需要 GRT配置复杂度高 ⚙️⚙️⚙️低 ⚙️需要区块链节点❌ 不需要(可用公共 RPC)❌ 不需要需要数据库✅ 需要 PostgreSQL❌ 不需要需要 IPFS⚠️ 可选(能用公共网关)❌ 不需要需要 Graph Node✅ 需要❌ 不需要维护工作需要维护服务器无需维护适用场景开发、测试、私有数据开发、测试、生产查询限制无限制免费有限制数据控制完全控制托管在 The Graph公开访问需要自己暴露自动提供 API
+🚀 推荐方案
+开发和测试阶段:
+推荐 Subgraph Studio
+
+零配置,立即可用
+免费测试
+快速迭代
+
+生产环境:
+
+小型项目: Subgraph Studio (支付 GRT 代币)
+大型项目/企业: 本地部署或自建索引节点
+隐私要求高: 必须本地部署
+
+📌 关键要点
+
+不需要自己部署 Wanchain 节点
+
+使用公共 RPC: https://gwan-ssl.wandevs.org:46891
+
+
+IPFS 可以用公共网关
+
+https://ipfs.network.thegraph.com
+
+
+本地部署最简单的方式是用 Docker Compose
+
+一键启动所有服务
+
+
+Studio 部署只需要:
+
+The Graph 账号(免费)
+Deploy Key(自动生成)
+
+
+# 1. 在项目根目录创建 docker-compose.yml（使用我提供的配置）
+
+# 2. 启动服务
+docker-compose up -d
+
+# 3. 等待 30 秒，让服务完全启动
+
+# 4. 进入项目
+cd simple-token-subgraph
+
+# 5. 一键部署
+npm run codegen && npm run build && npm run create-local && npm run deploy-local
